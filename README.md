@@ -107,7 +107,7 @@ No frames are recorded or uploaded. Omit `--port` for preview only.
 Select `--device auto`, `cpu` or `cuda` for PyTorch. CUDA requires a matching PyTorch build.
 Thresholds are configuration defaults, not calibrated probabilities.
 
-### Optional YOLOv5 route
+### YOLOv5 route
 
 Use a trusted custom **640 × 640 raw YOLOv5 ONNX export**, batch 1, RGB, pixel-scale
 `[cx, cy, width, height, objectness, class scores...]` with shape `[1, N, 5+C]`.
@@ -129,13 +129,6 @@ YOLO training and export are external to this repository.
 python -m unittest discover -s tests -v
 python main.py --demo --port loop://
 ```
-
-| Tested locally on CPU | Still requires external validation |
-| --- | --- |
-| Serial encoding, confidence gates, stability and pySerial loopback | Physical wiring and USB timing |
-| Both ResNet18 training and reload paths on synthetic fixtures | Accuracy on an independent fruit dataset |
-| YOLOv5 raw output decoding and crop geometry | Inference with a real custom ONNX export |
-| Simulated LED command sequence | Live camera and board together |
 
 ## Code map
 
